@@ -1,0 +1,562 @@
+
+/* =====================================
+   OCEANBRIDGE ADMIN DASHBOARD
+   ===================================== */
+
+.ocean-admin {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #080f35;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.ocean-admin *,
+.ocean-admin *::before,
+.ocean-admin *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   LEFT SIDEBAR
+   ===================================== */
+
+.ocean-admin-sidebar {
+  flex: 0 0 18%;
+  min-height: 100vh;
+  background: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 2rem 1rem;
+}
+
+.ocean-admin-logo {
+  width: min(65%, 9rem);
+  height: auto;
+  object-fit: contain;
+  margin-top: 0.5rem;
+}
+
+.ocean-admin-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  gap: 2rem;
+  margin-top: 7rem;
+}
+
+.ocean-admin-nav button {
+  width: 85%;
+  min-height: 3.2rem;
+
+  background: #ffffff;
+  border: 0.0625rem solid #080f35;
+  color: #080f35;
+
+  font-size: 1.15rem;
+  font-weight: 400;
+
+  box-shadow: 0 0.2rem 0.3rem #00000030;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ocean-admin-nav button:hover {
+  background: #eef2f8;
+  transform: translateY(-0.1rem);
+}
+
+/* =====================================
+   MAIN DASHBOARD
+   ===================================== */
+
+.ocean-admin-main {
+  flex: 1;
+  min-width: 0;
+
+  padding: 2rem;
+  background: #080f35;
+  color: #ffffff;
+}
+
+.ocean-admin-main > h1 {
+  margin: 0 0 2rem;
+
+  font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* =====================================
+   TOP STATISTICS
+   ===================================== */
+
+.ocean-admin-stats {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr;
+
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ocean-admin-stat-card {
+  min-width: 0;
+  min-height: 7.5rem;
+
+  padding: 1.15rem;
+  background: #ffffff;
+  color: #080f35;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ocean-admin-stat-card p {
+  margin: 0 0 0.7rem;
+
+  font-size: clamp(0.85rem, 1.1vw, 1.15rem);
+  line-height: 1.3;
+}
+
+.ocean-admin-stat-card h2 {
+  margin: 0;
+
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+}
+
+/* =====================================
+   SHIP STATUS AND MAP
+   ===================================== */
+
+.ocean-admin-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ocean-admin-chart-card,
+.ocean-admin-map-card {
+  height: 18rem;
+  min-width: 0;
+
+  background: #ffffff;
+  color: #080f35;
+  overflow: hidden;
+}
+
+.ocean-admin-chart-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem;
+}
+
+.ocean-admin-chart-card h2 {
+  margin: 0;
+
+  font-size: clamp(1.35rem, 1.8vw, 1.8rem);
+  font-weight: 400;
+}
+
+/* =====================================
+   SHIP STATUS BAR CHART
+   ===================================== */
+
+.ocean-admin-chart {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+.ocean-admin-chart-column {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+  font-size: 0.75rem;
+}
+
+.ocean-admin-chart-column > span {
+  margin-bottom: 0.35rem;
+}
+
+.ocean-admin-bar-area {
+  width: clamp(0.8rem, 1.7vw, 1.8rem);
+  height: 8rem;
+
+  display: flex;
+  align-items: flex-end;
+}
+
+
+
+/* Position each ship count directly above its bar */
+.ocean-admin-bar {
+  position: relative;
+  width: 100%;
+  background: #080f35;
+}
+
+.ocean-admin-bar-value {
+  position: absolute;
+  bottom: calc(100% + 0.35rem);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #080f35;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+
+
+.ocean-admin-chart-column p {
+  margin: 0.6rem 0 0;
+
+  font-size: clamp(0.65rem, 0.8vw, 0.8rem);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =====================================
+   MAP
+   ===================================== */
+
+.ocean-admin-map-card {
+  width: 100%;
+  position: relative;
+}
+
+/* =====================================
+   BOTTOM INFORMATION
+   ===================================== */
+
+.ocean-admin-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.ocean-admin-company,
+.ocean-admin-voyages {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ocean-admin-company span {
+  font-size: 1.1rem;
+}
+
+.ocean-admin-company div,
+.ocean-admin-voyages div {
+  min-width: 7rem;
+
+  padding: 0.7rem 1rem;
+  background: #ffffff;
+  color: #080f35;
+
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.ocean-admin-voyages span {
+  font-size: clamp(1.2rem, 1.8vw, 1.8rem);
+}
+
+/* =====================================
+   TABLET
+   ===================================== */
+
+@media (max-width: 64rem) {
+  .ocean-admin-sidebar {
+    flex: 0 0 22%;
+    padding: 1.5rem 0.75rem;
+  }
+
+  .ocean-admin-nav {
+    gap: 1.5rem;
+    margin-top: 5rem;
+  }
+
+  .ocean-admin-nav button {
+    width: 95%;
+    font-size: 1rem;
+  }
+
+  .ocean-admin-main {
+    padding: 1.5rem;
+  }
+
+  .ocean-admin-stats {
+    gap: 1rem;
+  }
+
+  .ocean-admin-content {
+    gap: 1rem;
+  }
+
+  .ocean-admin-chart-column p {
+    white-space: normal;
+  }
+}
+
+/* =====================================
+   MOBILE
+   ===================================== */
+
+@media (max-width: 43rem) {
+  .ocean-admin {
+    flex-direction: column;
+  }
+
+  .ocean-admin-sidebar {
+    flex: none;
+    width: 100%;
+    min-height: auto;
+    padding: 1rem;
+  }
+
+  .ocean-admin-logo {
+    width: 7rem;
+  }
+
+  .ocean-admin-nav {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.75rem;
+
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+
+  .ocean-admin-nav button {
+    flex: 1;
+    width: auto;
+    min-height: 2.75rem;
+    font-size: 0.85rem;
+  }
+
+  .ocean-admin-main {
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .ocean-admin-main > h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .ocean-admin-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ocean-admin-stat-card {
+    min-height: 6rem;
+  }
+
+  .ocean-admin-content {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .ocean-admin-chart-card {
+    height: 17rem;
+  }
+
+  .ocean-admin-map-card {
+    height: 22rem;
+  }
+
+  .ocean-admin-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .ocean-admin-company,
+  .ocean-admin-voyages {
+    justify-content: space-between;
+  }
+}
+
+
+/* ======================================
+   DASHBOARD VERTICAL SPACE IMPROVEMENTS
+   ====================================== */
+
+/* Make the dashboard occupy the screen */
+.ocean-admin-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Dashboard heading */
+.ocean-admin-main > h1 {
+  margin-bottom: clamp(2rem, 4vh, 3rem);
+}
+
+/* Make statistic cards slightly taller */
+.ocean-admin-stats {
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vh, 3rem);
+}
+
+.ocean-admin-stat-card {
+  min-height: clamp(8rem, 16vh, 10rem);
+  padding: 1.5rem;
+}
+
+/* Give the chart and map more height */
+.ocean-admin-content {
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ocean-admin-chart-card,
+.ocean-admin-map-card {
+  height: clamp(20rem, 42vh, 30rem);
+}
+
+/* Improve chart proportions */
+.ocean-admin-chart {
+  padding-top: 1.5rem;
+}
+
+.ocean-admin-bar-area {
+  height: clamp(9rem, 24vh, 15rem);
+}
+
+/* Place bottom information below chart/map */
+.ocean-admin-bottom {
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  padding-bottom: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 64rem) {
+  .ocean-admin-chart-card,
+  .ocean-admin-map-card {
+    height: clamp(18rem, 35vh, 24rem);
+  }
+}
+
+@media (max-width: 43rem) {
+  .ocean-admin-main {
+    min-height: auto;
+    padding: 1.25rem;
+  }
+
+  .ocean-admin-content {
+    grid-template-columns: 1fr;
+  }
+
+  .ocean-admin-chart-card,
+  .ocean-admin-map-card {
+    height: 20rem;
+  }
+
+  .ocean-admin-bottom {
+    margin-top: 1.5rem;
+  }
+}
+
+
+/* Company selector — original Figma styling */
+
+.ocean-admin-company label {
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.ocean-admin-company-select {
+  min-width: 8rem;
+  max-width: 15rem;
+  padding: 0.7rem 1.75rem 0.7rem 1rem;
+
+  background: #ffffff;
+  color: #080f35;
+
+  border: none;
+  border-radius: 0;
+
+  font-family: inherit;
+  font-size: 1.1rem;
+
+  cursor: pointer;
+}
+
+.ocean-admin-company-select:focus-visible {
+  outline: 0.125rem solid #8fc7e7;
+  outline-offset: 0.15rem;
+}
+
+
+.ocean-company-status-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ocean-company-approved {
+  color: #137c59;
+}
+
+.ocean-company-pending {
+  color: #986400;
+}
+
+
+/* =====================================
+   SHIP DETAILS — FIGMA DASHBOARD
+   ===================================== */
+
+.ocean-admin-ship-details {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.ocean-admin-ship-details .ocean-ship-details {
+  width: 100%;
+}
+
+@media (max-width: 43rem) {
+  .ocean-admin-ship-details {
+    margin-top: 1.5rem;
+  }
+}
+
+
+
