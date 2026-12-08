@@ -31,6 +31,7 @@ const VesselSchema = new mongoose.Schema(
             }
         },
 
+
         status: {
             type: String,
             enum: VESSEL_STATUS,
@@ -49,8 +50,17 @@ const VesselSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "VesselType",
             required: true
-        }
+        },
+        // which port the ship is at 
+        currentPort: {
+            type: String,
+            enum: ["BDCGP", "SGSIN", "AEJEA"],
+            default: null,
+            trim: true,
+        },
+
     },
+
     {
         timestamps: true // Automatically manages createdAt and updatedAt
     }
