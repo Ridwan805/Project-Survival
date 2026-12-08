@@ -1,0 +1,63 @@
+
+.ocean-ship-details {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: #080f35;
+  border: 0.0625rem solid #c4c9d3;
+}
+
+.ocean-ship-details-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 7rem;
+  padding: 1rem;
+  border-right: 0.0625rem solid #a6adbe;
+}
+
+.ocean-ship-details-cell:nth-child(5) {
+  border-right: none;
+}
+
+.ocean-ship-details-cell span {
+  font-size: clamp(0.75rem, 1vw, 1rem);
+  font-weight: 400;
+}
+
+.ocean-ship-details-cell strong {
+  font-size: clamp(0.9rem, 1.3vw, 1.5rem);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.ocean-ship-details-close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  background: #ffffff;
+  color: #080f35;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+@media (max-width: 45rem) {
+  .ocean-ship-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ocean-ship-details-cell {
+    min-height: 5rem;
+  }
+
+  .ocean-ship-details-cell:nth-child(2) {
+    border-right: none;
+  }
+}
