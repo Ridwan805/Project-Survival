@@ -1,4 +1,3 @@
-
 import mongoose, { Schema } from "mongoose";
 
 export const SHIP_HEAD_ROLES = [
@@ -17,7 +16,10 @@ const ShipHead_Schema = new Schema(
       minlength: 6,
       maxlength: 35,
       trim: true,
-      match: [/^[a-z0-9._-]+$/, "headId may only contain letters, numbers, dot, dash and underscore"],
+      match: [
+        /^[a-z0-9._-]+$/,
+        "headId may only contain letters, numbers, dot, dash and underscore",
+      ],
     },
 
     email: {
@@ -25,15 +27,16 @@ const ShipHead_Schema = new Schema(
       lowercase: true,
       trim: true,
       required: true,
-      unique: true
+      unique: true,
     },
-     // 2. The 3 types enforced by an enum
+    // 2. The 3 types enforced by an enum
     role: {
       type: String,
       required: [true, "A ship head must have a designated role"],
       enum: {
         values: SHIP_HEAD_ROLES,
-        message: "Role must be one of: VOYAGE_OPS_MANAGER, CARGO_OFFICER, CREW_MANAGER",
+        message:
+          "Role must be one of: VOYAGE_OPS_MANAGER, CARGO_OFFICER, CREW_MANAGER",
       },
     },
 
@@ -46,12 +49,12 @@ const ShipHead_Schema = new Schema(
 
     temp_password: {
       type: String,
-      default: null
+      default: null,
     },
 
     temp_password_expiry: {
       type: Date,
-      default: null
+      default: null,
     },
 
     must_change_password: {
@@ -62,19 +65,18 @@ const ShipHead_Schema = new Schema(
     account_status: {
       type: String,
       enum: ["ACTIVE", "DISABLED"],
-      default: "ACTIVE"
+      default: "ACTIVE",
     },
 
     password: {
       type: String,
       minlength: 8,
-      required: true
-    }
+      required: true,
+    },
   },
   {
-    timestamps: true
-  }
+    timestamps: true,
+  },
 );
 
 export const Head = mongoose.model("Head", ShipHead_Schema);
-

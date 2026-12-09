@@ -1,1 +1,1 @@
-export const DB_NAME =  "Ocean Bridge"
+export const DB_NAME = "Ocean Bridge";

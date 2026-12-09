@@ -1,4 +1,3 @@
-
 import "./ShipDetails.css";
 
 function ShipDetails({ ship, onClose }) {
@@ -12,8 +11,7 @@ function ShipDetails({ ship, onClose }) {
   const delay = ship.currentDelay ?? "—";
 
   const temperature =
-    ship.airTemperature != null &&
-    ship.seaTemperature != null
+    ship.airTemperature != null && ship.seaTemperature != null
       ? `${ship.airTemperature}°C / ${ship.seaTemperature}°C`
       : "— / —";
 
@@ -40,7 +38,7 @@ function ShipDetails({ ship, onClose }) {
       <div className="ocean-ship-details-cell">
         <span>Current Port</span>
         <strong>{ship.currentPort ?? "—"}</strong>
-    </div>
+      </div>
 
       <div className="ocean-ship-details-cell">
         <span>Temperature (Air/Sea)</span>

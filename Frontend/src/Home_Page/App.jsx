@@ -51,7 +51,7 @@ function Home_Page() {
         setTimeout(() => {
           setLeaving(true);
           setPhase("hero");
-        }, 500)
+        }, 500),
       );
     };
 
@@ -83,7 +83,7 @@ function Home_Page() {
       setTimeout(() => {
         minDone = true;
         check();
-      }, MIN_LOADING_MS)
+      }, MIN_LOADING_MS),
     );
     timers.push(setTimeout(finish, MAX_LOADING_MS));
 
@@ -133,7 +133,7 @@ function Home_Page() {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.25 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -162,11 +162,14 @@ function Home_Page() {
         anim: forward ? "box" : "",
       });
 
-      timer = setTimeout(() => {
-        busyRef.current = false;
-        setView((v) => ({ ...v, anim: "" }));
-        play(); // continue if the scroll has moved on meanwhile
-      }, forward ? BOX_ZOOM_MS : BACK_MS);
+      timer = setTimeout(
+        () => {
+          busyRef.current = false;
+          setView((v) => ({ ...v, anim: "" }));
+          play(); // continue if the scroll has moved on meanwhile
+        },
+        forward ? BOX_ZOOM_MS : BACK_MS,
+      );
     };
 
     const update = () => {
@@ -207,7 +210,7 @@ function Home_Page() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -385,19 +388,35 @@ function Home_Page() {
               <div>
                 <h3 className="footer__heading">Platform</h3>
                 <ul className="footer__list">
-                  <li><a href="#">Vessel Tracking</a></li>
-                  <li><a href="#">Voyage Management</a></li>
-                  <li><a href="#">Shipment Tracking</a></li>
-                  <li><a href="#">Fleet Overview</a></li>
+                  <li>
+                    <a href="#">Vessel Tracking</a>
+                  </li>
+                  <li>
+                    <a href="#">Voyage Management</a>
+                  </li>
+                  <li>
+                    <a href="#">Shipment Tracking</a>
+                  </li>
+                  <li>
+                    <a href="#">Fleet Overview</a>
+                  </li>
                 </ul>
               </div>
               <div>
                 <h3 className="footer__heading">Operations</h3>
                 <ul className="footer__list">
-                  <li><a href="#">Vessel Registry</a></li>
-                  <li><a href="#">Port Directory</a></li>
-                  <li><a href="#">Cargo Management</a></li>
-                  <li><a href="#">Maintenance Records</a></li>
+                  <li>
+                    <a href="#">Vessel Registry</a>
+                  </li>
+                  <li>
+                    <a href="#">Port Directory</a>
+                  </li>
+                  <li>
+                    <a href="#">Cargo Management</a>
+                  </li>
+                  <li>
+                    <a href="#">Maintenance Records</a>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -417,18 +436,32 @@ function Home_Page() {
               <div>
                 <h3 className="footer__heading">Company</h3>
                 <ul className="footer__list">
-                  <li><a href="#">About OceanBridge</a></li>
-                  <li><a href="#">Our Network</a></li>
-                  <li><a href="#">Contact Operations</a></li>
+                  <li>
+                    <a href="#">About OceanBridge</a>
+                  </li>
+                  <li>
+                    <a href="#">Our Network</a>
+                  </li>
+                  <li>
+                    <a href="#">Contact Operations</a>
+                  </li>
                 </ul>
               </div>
               <div>
                 <h3 className="footer__heading">Resources</h3>
                 <ul className="footer__list">
-                  <li><a href="#">Help &amp; Support</a></li>
-                  <li><a href="#">Privacy Policy</a></li>
-                  <li><a href="#">Terms of Service</a></li>
-                  <li><a href="#">Security</a></li>
+                  <li>
+                    <a href="#">Help &amp; Support</a>
+                  </li>
+                  <li>
+                    <a href="#">Privacy Policy</a>
+                  </li>
+                  <li>
+                    <a href="#">Terms of Service</a>
+                  </li>
+                  <li>
+                    <a href="#">Security</a>
+                  </li>
                 </ul>
               </div>
             </div>

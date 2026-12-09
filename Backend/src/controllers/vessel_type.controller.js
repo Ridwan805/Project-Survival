@@ -3,7 +3,7 @@ import VesselType from "../models/vesseltype.model.js";
 // Register a new Vessel Type (e.g. "Container Ship")
 export const registerVesselType = async (req, res) => {
   try {
-        const { name } = req.body || {};
+    const { name } = req.body || {};
 
     // 1. Check the name is present
     if (!name) {
@@ -21,16 +21,22 @@ export const registerVesselType = async (req, res) => {
       return res.status(400).json({ message: "name cannot be empty." });
     }
     if (cleanName.length > 50) {
-      return res.status(400).json({ message: "name must be 50 characters or fewer." });
+      return res
+        .status(400)
+        .json({ message: "name must be 50 characters or fewer." });
     }
 
     // 4. No duplicate names ("Container Ship" and "container ship" count as the same)
-    const existingType = await VesselType.findOne({ name: cleanName }).collation({
+    const existingType = await VesselType.findOne({
+      name: cleanName,
+    }).collation({
       locale: "en",
       strength: 2,
     });
     if (existingType) {
-      return res.status(400).json({ message: "A vessel type with this name already exists." });
+      return res
+        .status(400)
+        .json({ message: "A vessel type with this name already exists." });
     }
 
     // 5. Create the new Vessel Type
@@ -46,9 +52,13 @@ export const registerVesselType = async (req, res) => {
   } catch (error) {
     // Two requests at the same moment can both pass step 4; the unique index stops the second one
     if (error.code === 11000) {
-      return res.status(400).json({ message: "A vessel type with this name already exists." });
+      return res
+        .status(400)
+        .json({ message: "A vessel type with this name already exists." });
     }
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -58,6 +68,8 @@ export const getAllVesselTypes = async (req, res) => {
     const types = await VesselType.find().sort({ name: 1 });
     return res.status(200).json(types);
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };

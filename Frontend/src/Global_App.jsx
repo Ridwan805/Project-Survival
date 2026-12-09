@@ -11,7 +11,7 @@ function Global_App() {
         <Route path="/" element={<Home_Page />} />
         <Route path="/login" element={<Log_In />} />
         <Route path="/signup" element={<Sign_Up />} />
-        <Route path = "/admin/dashboard" element = {<AdminDashboard />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
       </Routes>
     </BrowserRouter>
   );

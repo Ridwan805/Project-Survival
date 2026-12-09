@@ -3,20 +3,24 @@ import Company from "../models/company.model.js";
 // Register a new company (Status starts as PENDING)
 export const registerCompany = async (req, res) => {
   try {
-    const { 
-        name, 
-        registrationNo, 
-        country } = req.body;
+    const { name, registrationNo, country } = req.body;
 
     if (!name || !registrationNo || !country) {
-      return res.status(400).json({ message: "Name, registrationNo, and country are required." });
+      return res
+        .status(400)
+        .json({ message: "Name, registrationNo, and country are required." });
     }
 
     const existingCompany = await Company.findOne({
       $or: [{ registrationNo }, { name }],
     });
     if (existingCompany) {
-      return res.status(400).json({ message: "Company with this registration number or name already exists." });
+      return res
+        .status(400)
+        .json({
+          message:
+            "Company with this registration number or name already exists.",
+        });
     }
 
     const company = await Company.create({
@@ -31,7 +35,9 @@ export const registerCompany = async (req, res) => {
       company,
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -42,7 +48,9 @@ export const reviewCompany = async (req, res) => {
     const { status, rejectionReason, reviewedBy } = req.body;
 
     if (!["APPROVED", "REJECTED"].includes(status)) {
-      return res.status(400).json({ message: "Status must be either APPROVED or REJECTED." });
+      return res
+        .status(400)
+        .json({ message: "Status must be either APPROVED or REJECTED." });
     }
 
     const company = await Company.findById(id);
@@ -64,7 +72,9 @@ export const reviewCompany = async (req, res) => {
       company,
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -74,6 +84,8 @@ export const getCompanies = async (req, res) => {
     const companies = await Company.find();
     return res.status(200).json(companies);
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };

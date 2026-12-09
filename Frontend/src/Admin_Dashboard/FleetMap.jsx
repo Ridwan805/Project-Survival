@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import * as maplibregl from "maplibre-gl";
@@ -43,11 +42,7 @@ maplibregl.setWorkerUrl(workerUrl);
 //   },
 // ];
 
-    function MapCanvas({
-    ships,
-    expanded = false,
-    onSelectShip,
-    }) {
+function MapCanvas({ ships, expanded = false, onSelectShip }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const markersRef = useRef([]);
@@ -66,14 +61,11 @@ maplibregl.setWorkerUrl(workerUrl);
       attributionControl: true,
     });
 
-    map.addControl(
-      new maplibregl.NavigationControl(),
-      "top-right"
-    );
+    map.addControl(new maplibregl.NavigationControl(), "top-right");
 
     mapRef.current = map;
     map.on("load", () => {
-        map.resize();
+      map.resize();
     });
 
     return () => {
@@ -107,48 +99,48 @@ maplibregl.setWorkerUrl(workerUrl);
       markerElement.textContent = "⛴";
       markerElement.addEventListener("click", () => {
         onSelectShip?.(ship);
-        });
+      });
       markerElement.title = ship.name;
       markerElement.setAttribute(
         "aria-label",
-        `Show information for ${ship.name}`
+        `Show information for ${ship.name}`,
       );
 
-    //  const popupContent = document.createElement("div"); 
-    //   popupContent.className = "ocean-ship-popup";
+      //  const popupContent = document.createElement("div");
+      //   popupContent.className = "ocean-ship-popup";
 
-    //   const heading = document.createElement("strong");
-    //   heading.textContent = ship.name;
-    //   popupContent.appendChild(heading);
+      //   const heading = document.createElement("strong");
+      //   heading.textContent = ship.name;
+      //   popupContent.appendChild(heading);
 
-    //   [
-    //     ["IMO", ship.imo],
-    //     ["Company", ship.company],
-    //     ["Status", ship.status],
-    //     ["Route", ship.route],
-    //   ].forEach(([label, value]) => {
-    //     const line = document.createElement("p");
-    //     line.textContent = `${label}: ${value}`;
-    //     popupContent.appendChild(line);
-    //   });
+      //   [
+      //     ["IMO", ship.imo],
+      //     ["Company", ship.company],
+      //     ["Status", ship.status],
+      //     ["Route", ship.route],
+      //   ].forEach(([label, value]) => {
+      //     const line = document.createElement("p");
+      //     line.textContent = `${label}: ${value}`;
+      //     popupContent.appendChild(line);
+      //   });
 
-    //   const notice = document.createElement("small");
-    //   notice.textContent = "Demonstration position only";
-    //   popupContent.appendChild(notice);
+      //   const notice = document.createElement("small");
+      //   notice.textContent = "Demonstration position only";
+      //   popupContent.appendChild(notice);
 
-    //   const popup = new maplibregl.Popup({
-    //     offset: 20,
-    //   }).setDOMContent(popupContent);
+      //   const popup = new maplibregl.Popup({
+      //     offset: 20,
+      //   }).setDOMContent(popupContent);
 
-        const marker = new maplibregl.Marker({
+      const marker = new maplibregl.Marker({
         element: markerElement,
-        })
+      })
         .setLngLat([ship.longitude, ship.latitude])
         .addTo(map);
 
       markersRef.current.push(marker);
     });
-   }, [ships, expanded, onSelectShip]);
+  }, [ships, expanded, onSelectShip]);
 
   return (
     <div
@@ -159,11 +151,7 @@ maplibregl.setWorkerUrl(workerUrl);
   );
 }
 
-function FleetMap({
-  vessels = [],
-  companies = [],
-  onShipSelect,
-}) {
+function FleetMap({ vessels = [], companies = [], onShipSelect }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [search, setSearch] = useState("");
   const [company, setCompany] = useState("ALL");
@@ -172,67 +160,60 @@ function FleetMap({
   const [selectedShip, setSelectedShip] = useState(null);
 
   function handleShipSelect(ship) {
-  setSelectedShip(ship);
-  onShipSelect?.(ship);
-}
+    setSelectedShip(ship);
+    onShipSelect?.(ship);
+  }
 
+  const mapShips = useMemo(() => {
+    return vessels
+      .map((vessel) => {
+        const port = PORTS[vessel.currentPort];
 
-const mapShips = useMemo(() => {
-  return vessels
-    .map((vessel) => {
-      const port = PORTS[vessel.currentPort];
+        // No assigned supported port = no marker.
+        if (!port) return null;
 
-      // No assigned supported port = no marker.
-      if (!port) return null;
+        const companyId =
+          vessel.companyId && typeof vessel.companyId === "object"
+            ? vessel.companyId._id
+            : vessel.companyId;
 
-      const companyId =
-        vessel.companyId && typeof vessel.companyId === "object"
-          ? vessel.companyId._id
-          : vessel.companyId;
+        const registeredCompany = companies.find(
+          (company) => String(company._id) === String(companyId),
+        );
 
-      const registeredCompany = companies.find(
-        (company) =>
-          String(company._id) === String(companyId)
-      );
+        return {
+          id: vessel._id,
+          name: vessel.name,
+          imo: String(vessel.imoNumber ?? ""),
+          status: vessel.status,
+          company: registeredCompany?.name ?? "Unknown Company",
 
-      return {
-        id: vessel._id,
-        name: vessel.name,
-        imo: String(vessel.imoNumber ?? ""),
-        status: vessel.status,
-        company: registeredCompany?.name ?? "Unknown Company",
+          currentPort: port.name,
+          portCode: port.code,
+          country: port.country,
 
-        currentPort: port.name,
-        portCode: port.code,
-        country: port.country,
+          latitude: port.latitude,
+          longitude: port.longitude,
 
-        latitude: port.latitude,
-        longitude: port.longitude,
+          // Voyage data will be connected later.
+          route: "",
+        };
+      })
+      .filter(Boolean);
+  }, [vessels, companies]);
 
-        // Voyage data will be connected later.
-        route: "",
-      };
-    })
-    .filter(Boolean);
-}, [vessels, companies]);
+  const companyNames = [...new Set(mapShips.map((ship) => ship.company))];
 
-const companyNames = [
-  ...new Set(mapShips.map((ship) => ship.company)),
-];
-
-const routes = [
-  ...new Set(
-    mapShips.map((ship) => ship.route).filter(Boolean)
-  ),
-];
+  const routes = [
+    ...new Set(mapShips.map((ship) => ship.route).filter(Boolean)),
+  ];
 
   const filteredShips = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-   return mapShips.filter((ship) => {
+    return mapShips.filter((ship) => {
       const matchesSearch =
-        ship.name.toLowerCase().includes(query) ||
-        ship.imo.includes(query);
+        ship.name.toLowerCase().includes(query) || ship.imo.includes(query);
 
       return (
         matchesSearch &&
@@ -241,7 +222,7 @@ const routes = [
         (route === "ALL" || ship.route === route)
       );
     });
- }, [mapShips, search, company, status, route]);
+  }, [mapShips, search, company, status, route]);
 
   function resetFilters() {
     setSearch("");
@@ -258,18 +239,14 @@ const routes = [
     }
 
     document.addEventListener("keydown", handleEscape);
-    return () =>
-      document.removeEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
   }, [isExpanded]);
 
   return (
     <>
       {/* ORIGINAL SMALL DASHBOARD MAP */}
       <div className="ocean-fleet-map">
-        <MapCanvas
-        ships={mapShips}
-        onSelectShip={handleShipSelect}
-        />
+        <MapCanvas ships={mapShips} onSelectShip={handleShipSelect} />
         <button
           type="button"
           className="ocean-map-expand"
@@ -337,9 +314,7 @@ const routes = [
                   <option value="ALL">All Statuses</option>
                   <option value="AVAILABLE">Available</option>
                   <option value="SAILING">Sailing</option>
-                  <option value="UNDER_MAINTENANCE">
-                    Under Maintenance
-                  </option>
+                  <option value="UNDER_MAINTENANCE">Under Maintenance</option>
                   <option value="INACTIVE">Inactive</option>
                 </select>
 
@@ -366,32 +341,28 @@ const routes = [
               </div>
 
               <div className="ocean-map-results">
-                Showing {filteredShips.length} of {mapShips.length} assigned vessels
+                Showing {filteredShips.length} of {mapShips.length} assigned
+                vessels
               </div>
 
               <div className="ocean-map-expanded-canvas">
                 <MapCanvas
-                    ships={filteredShips}
-                    expanded
-                    onSelectShip={handleShipSelect}
+                  ships={filteredShips}
+                  expanded
+                  onSelectShip={handleShipSelect}
                 />
               </div>
 
               <div className="ocean-map-footer">
-                <span>
-                  Demo data only — not live AIS positions
-                </span>
+                <span>Demo data only — not live AIS positions</span>
 
-                <button
-                  type="button"
-                  onClick={() => setIsExpanded(false)}
-                >
+                <button type="button" onClick={() => setIsExpanded(false)}>
                   Close Map
                 </button>
               </div>
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </>
   );

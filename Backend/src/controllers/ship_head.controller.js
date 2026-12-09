@@ -3,28 +3,28 @@ import Company from "../models/company.model.js";
 
 export const registerUser = async (req, res) => {
   try {
-    const { 
-        head_id, 
-        email, 
-        password, 
-        role, 
-        company_id } = req.body;
+    const { head_id, email, password, role, company_id } = req.body;
 
     // 1. Check all required fields are present
     if (!head_id || !email || !password || !role || !company_id) {
       return res.status(400).json({
-        message: "You must provide: head_id, email, password, role, and company_id.",
+        message:
+          "You must provide: head_id, email, password, role, and company_id.",
       });
     }
 
     // 2. Password length check
     if (password.length < 8) {
-      return res.status(400).json({ message: "Password must be at least 8 characters long." });
+      return res
+        .status(400)
+        .json({ message: "Password must be at least 8 characters long." });
     }
 
     // 3. head_id length check
     if (head_id.length < 6 || head_id.length > 35) {
-      return res.status(400).json({ message: "head_id must be between 6 and 35 characters." });
+      return res
+        .status(400)
+        .json({ message: "head_id must be between 6 and 35 characters." });
     }
 
     // 4. Validate role against the 3 allowed roles
@@ -50,7 +50,9 @@ export const registerUser = async (req, res) => {
       $or: [{ head_id: head_id.toLowerCase() }, { email: email.toLowerCase() }],
     });
     if (existingUser) {
-      return res.status(400).json({ message: "User with this head_id or email already exists." });
+      return res
+        .status(400)
+        .json({ message: "User with this head_id or email already exists." });
     }
 
     // 7. Create the new Ship Head
@@ -73,7 +75,9 @@ export const registerUser = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -82,7 +86,9 @@ export const getAllShipHeads = async (req, res) => {
     const heads = await Head.find().select("-password");
     return res.status(200).json(heads);
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -100,7 +106,9 @@ export const deleteShipHead = async (req, res) => {
       deletedHead,
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -123,8 +131,8 @@ export const deactivateShipHead = async (req, res) => {
       head,
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
-
-

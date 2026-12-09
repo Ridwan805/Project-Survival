@@ -6,12 +6,20 @@ import Company from "../models/company.model.js";
 // Register a new Vessel for an APPROVED company
 export const registerVessel = async (req, res) => {
   try {
-        const { name, imoNumber, maxCapacity, companyId, vesselTypeId } = req.body || {};
+    const { name, imoNumber, maxCapacity, companyId, vesselTypeId } =
+      req.body || {};
 
     // 1. Check all required fields are present
-    if (!name || !imoNumber || maxCapacity === undefined || !companyId || !vesselTypeId) {
+    if (
+      !name ||
+      !imoNumber ||
+      maxCapacity === undefined ||
+      !companyId ||
+      !vesselTypeId
+    ) {
       return res.status(400).json({
-        message: "You must provide: name, imoNumber, maxCapacity, companyId, and vesselTypeId.",
+        message:
+          "You must provide: name, imoNumber, maxCapacity, companyId, and vesselTypeId.",
       });
     }
 
@@ -28,11 +36,15 @@ export const registerVessel = async (req, res) => {
 
     // 3. imoNumber must be text or a number, and exactly 7 digits
     if (typeof imoNumber !== "string" && typeof imoNumber !== "number") {
-      return res.status(400).json({ message: "imoNumber must be text or a number." });
+      return res
+        .status(400)
+        .json({ message: "imoNumber must be text or a number." });
     }
     const cleanImo = String(imoNumber).trim();
     if (!/^\d{7}$/.test(cleanImo)) {
-      return res.status(400).json({ message: "imoNumber must be exactly 7 digits." });
+      return res
+        .status(400)
+        .json({ message: "imoNumber must be exactly 7 digits." });
     }
 
     // 4. name must not be empty
@@ -40,13 +52,21 @@ export const registerVessel = async (req, res) => {
     if (cleanName.length === 0) {
       return res.status(400).json({ message: "name cannot be empty." });
     }
-        if (cleanName.length > 100) {
-      return res.status(400).json({ message: "name must be 100 characters or fewer." });
+    if (cleanName.length > 100) {
+      return res
+        .status(400)
+        .json({ message: "name must be 100 characters or fewer." });
     }
 
     // 5. maxCapacity must be a number above 0
-    if (typeof maxCapacity !== "number" || !Number.isFinite(maxCapacity) || maxCapacity <= 0) {
-      return res.status(400).json({ message: "maxCapacity must be a number above 0." });
+    if (
+      typeof maxCapacity !== "number" ||
+      !Number.isFinite(maxCapacity) ||
+      maxCapacity <= 0
+    ) {
+      return res
+        .status(400)
+        .json({ message: "maxCapacity must be a number above 0." });
     }
 
     // 6. companyId and vesselTypeId must look like valid MongoDB ids
@@ -54,7 +74,9 @@ export const registerVessel = async (req, res) => {
       return res.status(400).json({ message: "companyId is not a valid id." });
     }
     if (!mongoose.isValidObjectId(vesselTypeId)) {
-      return res.status(400).json({ message: "vesselTypeId is not a valid id." });
+      return res
+        .status(400)
+        .json({ message: "vesselTypeId is not a valid id." });
     }
 
     // 7. Verify the company exists and is APPROVED
@@ -77,7 +99,9 @@ export const registerVessel = async (req, res) => {
     // 9. The IMO number must be unique
     const imoTaken = await Vessel.findOne({ imoNumber: cleanImo });
     if (imoTaken) {
-      return res.status(400).json({ message: "A vessel with this IMO number already exists." });
+      return res
+        .status(400)
+        .json({ message: "A vessel with this IMO number already exists." });
     }
 
     // 10. Create the new Vessel (status starts as AVAILABLE)
@@ -104,9 +128,13 @@ export const registerVessel = async (req, res) => {
   } catch (error) {
     // Two requests at the same moment can both pass step 9; the unique index stops the second one
     if (error.code === 11000) {
-      return res.status(400).json({ message: "A vessel with this IMO number already exists." });
+      return res
+        .status(400)
+        .json({ message: "A vessel with this IMO number already exists." });
     }
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -118,8 +146,13 @@ export const getAllVessels = async (req, res) => {
 
     // 1. If a companyId filter is given, it must be a valid id
     if (companyId !== undefined) {
-      if (typeof companyId !== "string" || !mongoose.isValidObjectId(companyId)) {
-        return res.status(400).json({ message: "companyId is not a valid id." });
+      if (
+        typeof companyId !== "string" ||
+        !mongoose.isValidObjectId(companyId)
+      ) {
+        return res
+          .status(400)
+          .json({ message: "companyId is not a valid id." });
       }
       filter.companyId = companyId;
     }
@@ -132,7 +165,9 @@ export const getAllVessels = async (req, res) => {
 
     return res.status(200).json(vessels);
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -156,7 +191,9 @@ export const getVesselById = async (req, res) => {
 
     return res.status(200).json(vessel);
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -174,11 +211,15 @@ export const updateVessel = async (req, res) => {
 
     // 2. The request body must be a JSON object
     if (typeof body !== "object" || Array.isArray(body)) {
-      return res.status(400).json({ message: "Request body must be a JSON object." });
+      return res
+        .status(400)
+        .json({ message: "Request body must be a JSON object." });
     }
 
     // 3. Reject any field that is not allowed (imoNumber, companyId, status, ...)
-    const notAllowed = Object.keys(body).filter((key) => !allowedFields.includes(key));
+    const notAllowed = Object.keys(body).filter(
+      (key) => !allowedFields.includes(key),
+    );
     if (notAllowed.length > 0) {
       return res.status(400).json({
         message: `You cannot update: ${notAllowed.join(", ")}. Only name, maxCapacity and vesselTypeId can be changed.`,
@@ -187,9 +228,14 @@ export const updateVessel = async (req, res) => {
 
     // 4. At least one allowed field must be given
     const { name, maxCapacity, vesselTypeId } = body;
-    if (name === undefined && maxCapacity === undefined && vesselTypeId === undefined) {
+    if (
+      name === undefined &&
+      maxCapacity === undefined &&
+      vesselTypeId === undefined
+    ) {
       return res.status(400).json({
-        message: "You must provide at least one of: name, maxCapacity, vesselTypeId.",
+        message:
+          "You must provide at least one of: name, maxCapacity, vesselTypeId.",
       });
     }
 
@@ -204,17 +250,30 @@ export const updateVessel = async (req, res) => {
         return res.status(400).json({ message: "name cannot be empty." });
       }
       if (cleanName.length > 100) {
-        return res.status(400).json({ message: "name must be 100 characters or fewer." });
+        return res
+          .status(400)
+          .json({ message: "name must be 100 characters or fewer." });
       }
     }
     if (maxCapacity !== undefined) {
-      if (typeof maxCapacity !== "number" || !Number.isFinite(maxCapacity) || maxCapacity <= 0) {
-        return res.status(400).json({ message: "maxCapacity must be a number above 0." });
+      if (
+        typeof maxCapacity !== "number" ||
+        !Number.isFinite(maxCapacity) ||
+        maxCapacity <= 0
+      ) {
+        return res
+          .status(400)
+          .json({ message: "maxCapacity must be a number above 0." });
       }
     }
     if (vesselTypeId !== undefined) {
-      if (typeof vesselTypeId !== "string" || !mongoose.isValidObjectId(vesselTypeId)) {
-        return res.status(400).json({ message: "vesselTypeId is not a valid id." });
+      if (
+        typeof vesselTypeId !== "string" ||
+        !mongoose.isValidObjectId(vesselTypeId)
+      ) {
+        return res
+          .status(400)
+          .json({ message: "vesselTypeId is not a valid id." });
       }
     }
 
@@ -251,7 +310,9 @@ export const updateVessel = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -326,7 +387,9 @@ export const updateVesselStatus = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -353,7 +416,9 @@ export const deactivateVessel = async (req, res) => {
 
     // 4. A vessel at sea cannot be deactivated
     if (vessel.status === "SAILING") {
-      return res.status(400).json({ message: "A SAILING vessel cannot be deactivated." });
+      return res
+        .status(400)
+        .json({ message: "A SAILING vessel cannot be deactivated." });
     }
 
     // 5. Change status instead of deleting
@@ -373,6 +438,8 @@ export const deactivateVessel = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };

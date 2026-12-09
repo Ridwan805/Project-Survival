@@ -17,12 +17,16 @@ export const registerCompanyManager = async (req, res) => {
 
     // 2. email and password must be text
     if (typeof email !== "string" || typeof password !== "string") {
-      return res.status(400).json({ message: "email and password must be text." });
+      return res
+        .status(400)
+        .json({ message: "email and password must be text." });
     }
 
     // 3. Password length check
     if (password.length < 8) {
-      return res.status(400).json({ message: "Password must be at least 8 characters long." });
+      return res
+        .status(400)
+        .json({ message: "Password must be at least 8 characters long." });
     }
 
     // 4. companyId must look like a valid MongoDB id
@@ -39,13 +43,19 @@ export const registerCompanyManager = async (req, res) => {
     // 6. One company can only have one manager (1-to-1)
     const existingManager = await CompanyManager.findOne({ companyId });
     if (existingManager) {
-      return res.status(400).json({ message: "This company already has a manager." });
+      return res
+        .status(400)
+        .json({ message: "This company already has a manager." });
     }
 
     // 7. Check for duplicate email
-    const emailTaken = await CompanyManager.findOne({ email: email.toLowerCase() });
+    const emailTaken = await CompanyManager.findOne({
+      email: email.toLowerCase(),
+    });
     if (emailTaken) {
-      return res.status(400).json({ message: "A manager with this email already exists." });
+      return res
+        .status(400)
+        .json({ message: "A manager with this email already exists." });
     }
 
     // 8. Hash the password (never store the real password)
@@ -68,7 +78,9 @@ export const registerCompanyManager = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -79,16 +91,22 @@ export const loginCompanyManager = async (req, res) => {
 
     // 1. Check all required fields are present
     if (!email || !password) {
-      return res.status(400).json({ message: "You must provide: email and password." });
+      return res
+        .status(400)
+        .json({ message: "You must provide: email and password." });
     }
 
     // 2. email and password must be text
     if (typeof email !== "string" || typeof password !== "string") {
-      return res.status(400).json({ message: "email and password must be text." });
+      return res
+        .status(400)
+        .json({ message: "email and password must be text." });
     }
 
     // 3. Find the manager by email
-    const manager = await CompanyManager.findOne({ email: email.toLowerCase() });
+    const manager = await CompanyManager.findOne({
+      email: email.toLowerCase(),
+    });
     if (!manager) {
       return res.status(401).json({ message: "Invalid email or password." });
     }
@@ -112,7 +130,8 @@ export const loginCompanyManager = async (req, res) => {
 
     // 7. Message for the frontend (a PENDING company only sees a waiting screen)
     const statusMessages = {
-      PENDING: "Your company is waiting for approval by the Fleet Administrator.",
+      PENDING:
+        "Your company is waiting for approval by the Fleet Administrator.",
       APPROVED: "Your company is approved.",
       REJECTED: "Your company registration was rejected.",
       SUSPENDED: "Your company is suspended.",
@@ -133,7 +152,9 @@ export const loginCompanyManager = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -143,6 +164,8 @@ export const getAllCompanyManagers = async (req, res) => {
     const managers = await CompanyManager.find().select("-passwordHash");
     return res.status(200).json(managers);
   } catch (error) {
-    return res.status(500).json({ message: "Internal Server Error", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error", error: error.message });
   }
 };

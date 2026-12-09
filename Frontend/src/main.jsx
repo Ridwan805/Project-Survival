@@ -5,5 +5,5 @@ import Global_App from "./Global_App.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Global_App />
-  </StrictMode>
+  </StrictMode>,
 );

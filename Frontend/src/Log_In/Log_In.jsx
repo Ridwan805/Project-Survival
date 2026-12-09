@@ -18,14 +18,17 @@ function Log_In() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:4000/api/v1/company-managers/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: form.email,
-          password: form.password,
-        }),
-      });
+      const res = await fetch(
+        "http://localhost:4000/api/v1/company-managers/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: form.email,
+            password: form.password,
+          }),
+        },
+      );
 
       const data = await res.json();
 
@@ -39,7 +42,9 @@ function Log_In() {
 
       // Handle Admin Authorization Status:
       if (data.company.status === "PENDING") {
-        alert("Your company is waiting for approval by the Fleet Administrator. You cannot access fleet features yet.");
+        alert(
+          "Your company is waiting for approval by the Fleet Administrator. You cannot access fleet features yet.",
+        );
       } else if (data.company.status === "APPROVED") {
         alert("Login successful! Welcome back.");
         // Redirect to your dashboard or home page
@@ -47,7 +52,6 @@ function Log_In() {
       } else if (data.company.status === "REJECTED") {
         alert("Your company registration was rejected.");
       }
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -95,7 +99,18 @@ function Log_In() {
           />
         </div>
 
-        {error && <p style={{ color: "red", textAlign: "center", marginBottom: "1rem", fontWeight: "bold" }}>{error}</p>}
+        {error && (
+          <p
+            style={{
+              color: "red",
+              textAlign: "center",
+              marginBottom: "1rem",
+              fontWeight: "bold",
+            }}
+          >
+            {error}
+          </p>
+        )}
         <button type="submit" className="login__button" disabled={loading}>
           {loading ? "Signing In..." : "Sign In"}
         </button>

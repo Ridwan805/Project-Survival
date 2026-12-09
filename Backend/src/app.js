@@ -7,7 +7,7 @@ import companyManagerRouter from "./routes/company_manager.route.js";
 import vesselTypeRouter from "./routes/vessel_type.route.js";
 //new add
 import vesselRouter from "./routes/vessel.route.js";
-//new add 
+//new add
 import cors from "cors";
 
 const app = express();
@@ -31,6 +31,4 @@ app.get("/", (req, res) => {
   res.send("OceanBridge API is running.");
 });
 
-
-export default app; 
-
+export default app;

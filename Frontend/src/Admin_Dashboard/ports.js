@@ -1,11 +1,10 @@
-
 export const PORTS = {
   BDCGP: {
     code: "BDCGP",
     name: "Chattogram Port",
     country: "Bangladesh",
     latitude: 22.313,
-    longitude: 91.800,
+    longitude: 91.8,
   },
 
   SGSIN: {
@@ -13,7 +12,7 @@ export const PORTS = {
     name: "Port of Singapore",
     country: "Singapore",
     latitude: 1.264,
-    longitude: 103.840,
+    longitude: 103.84,
   },
 
   AEJEA: {

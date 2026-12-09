@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./Sign_up.css";
-import { Link, useNavigate  } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const initialForm = {
   firstName: "",
@@ -22,22 +22,25 @@ function Sign_Up() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-    const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
     try {
       // 1. Register the Company in MongoDB (Status will be PENDING)
-      const companyRes = await fetch("http://localhost:4000/api/v1/companies/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.companyName,
-          registrationNo: form.registrationNumber,
-          country: form.country,
-        }),
-      });
+      const companyRes = await fetch(
+        "http://localhost:4000/api/v1/companies/register",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: form.companyName,
+            registrationNo: form.registrationNumber,
+            country: form.country,
+          }),
+        },
+      );
 
       const companyData = await companyRes.json();
 
@@ -49,15 +52,18 @@ function Sign_Up() {
       const newCompanyId = companyData.company._id;
 
       // 2. Register the Company Manager linked to that Company ID
-      const managerRes = await fetch("http://localhost:4000/api/v1/company-managers/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: form.email,
-          password: form.password,
-          companyId: newCompanyId,
-        }),
-      });
+      const managerRes = await fetch(
+        "http://localhost:4000/api/v1/company-managers/register",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: form.email,
+            password: form.password,
+            companyId: newCompanyId,
+          }),
+        },
+      );
 
       const managerData = await managerRes.json();
 
@@ -66,9 +72,10 @@ function Sign_Up() {
       }
 
       // 3. Inform user about the pending Fleet Admin authorization
-      alert("Registration submitted! Your company is waiting for Fleet Administrator approval.");
+      alert(
+        "Registration submitted! Your company is waiting for Fleet Administrator approval.",
+      );
       navigate("/login");
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -204,8 +211,23 @@ function Sign_Up() {
               <p className="signup__login">
                 Already have an account? <Link to="/login">Log In</Link>
               </p>
-              {error && <p style={{ color: "red", width: "100%", margin: "0.5rem 0", fontWeight: "bold" }}>{error}</p>}
-              <button type="submit" className="signup__button" disabled={loading}>
+              {error && (
+                <p
+                  style={{
+                    color: "red",
+                    width: "100%",
+                    margin: "0.5rem 0",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                className="signup__button"
+                disabled={loading}
+              >
                 {loading ? "REGISTERING..." : "SIGN UP"}
               </button>
             </div>

@@ -1,5 +1,9 @@
 import { Router } from "express";
-import { registerUser, getAllShipHeads, deleteShipHead  } from "../controllers/ship_head.controller.js";
+import {
+  registerUser,
+  getAllShipHeads,
+  deleteShipHead,
+} from "../controllers/ship_head.controller.js";
 
 const router = Router();
 
