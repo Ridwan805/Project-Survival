@@ -1,0 +1,107 @@
+/* =====================================
+   ENTERPRISE PAGE
+   ===================================== */
+
+.ocean-enterprise-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.ocean-enterprise-top h1 {
+  margin: 0 0 2rem;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+}
+
+.ocean-enterprise-top button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  background: #ffffff;
+  border: none;
+  color: #080f35;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ocean-enterprise-top svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ocean-enterprise-scroll {
+  overflow-x: auto;
+}
+
+.ocean-enterprise-list {
+  min-width: 38rem;
+}
+
+/* Headings and every company use the same four columns */
+.ocean-enterprise-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1.05fr 1.12fr 1fr;
+  column-gap: 1rem;
+  margin-bottom: 1.75rem;
+  line-height: 1.35;
+}
+
+.ocean-enterprise-headings span {
+  padding: 0.65rem;
+  background: #ffffff;
+  color: #080f35;
+  text-align: center;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+}
+
+/* The headings are different widths, as in the design */
+.ocean-enterprise-headings span:nth-child(1) {
+  width: 90%;
+}
+
+.ocean-enterprise-headings span:nth-child(2) {
+  width: 85%;
+}
+
+.ocean-enterprise-headings span:nth-child(3) {
+  width: 85%;
+  justify-self: end;
+}
+
+.ocean-enterprise-headings span:nth-child(4) {
+  width: 90%;
+  justify-self: end;
+}
+
+/* Voyages text starts exactly under the left edge of its white box */
+article.ocean-enterprise-row > dl:nth-child(3) {
+  width: 85%;
+  justify-self: end;
+}
+
+.ocean-enterprise-row p,
+.ocean-enterprise-row dl,
+.ocean-enterprise-row dd {
+  margin: 0;
+}
+
+.ocean-enterprise-row h2 {
+  margin: 0.4rem 0;
+  font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+  font-weight: 400;
+}
+
+.ocean-enterprise-row dd + dt {
+  margin-top: 0.6rem;
+}
+
+.ocean-enterprise-row > p {
+  padding-left: 2rem;
+}

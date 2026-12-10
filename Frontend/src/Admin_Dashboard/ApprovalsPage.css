@@ -1,0 +1,269 @@
+/* =====================================
+   COMPANY APPROVAL REQUESTS
+   ===================================== */
+
+.ocean-updated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  background: #ffffff;
+  color: #080f35;
+}
+
+/* Page 1: table */
+.ocean-approvals-table {
+  width: 100%;
+  height: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.ocean-approvals-table th,
+.ocean-approvals-table td {
+  padding: 0.6rem;
+  border: 0.0625rem solid #c4c9d3;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.ocean-approvals-table tr > :first-child {
+  border-left: none;
+}
+
+.ocean-approvals-table tr > :last-child {
+  border-right: none;
+}
+
+.ocean-approvals-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ocean-approvals-table th {
+  height: 2.75rem;
+}
+
+.ocean-approvals-table td {
+  height: 4rem;
+}
+
+.ocean-approvals-table th:nth-child(1) { width: 16%; }
+.ocean-approvals-table th:nth-child(2) { width: 22%; }
+.ocean-approvals-table th:nth-child(3) { width: 28%; }
+.ocean-approvals-table th:nth-child(4) { width: 19%; }
+.ocean-approvals-table th:nth-child(5) { width: 15%; }
+
+.ocean-approvals-table a {
+  color: inherit;
+}
+
+.ocean-approvals-table button {
+  padding: 0.4rem 0.8rem;
+  background: #ffffff;
+  border: 0.0625rem solid #a6adbe;
+  color: #080f35;
+  cursor: pointer;
+}
+
+/* Shared buttons */
+.ocean-button-light,
+.ocean-button-dark {
+  min-width: 6rem;
+  padding: 0.65rem 1.2rem;
+  border: 0.0625rem solid #080f35;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ocean-button-light {
+  background: #ffffff;
+  color: #080f35;
+}
+
+.ocean-button-dark {
+  background: #080f35;
+  color: #ffffff;
+}
+
+/* Page 2: review */
+.ocean-review {
+  padding: 1.25rem 2rem 2rem;
+}
+
+.ocean-review header {
+  position: relative;
+  text-align: center;
+}
+
+.ocean-review h2 {
+  margin: 0 0 2rem;
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.ocean-review-back {
+  position: absolute;
+  left: -0.5rem;
+  top: -0.35rem;
+  background: none;
+  border: none;
+  color: #080f35;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.ocean-review-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 1.75rem;
+  column-gap: 28%; /* same spacing between the boxes as in the design */
+  margin: 0 5%;
+}
+
+.ocean-review-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ocean-review input,
+.ocean-text-field input,
+.ocean-text-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  border: 0.0625rem solid #6b7289;
+  background: #ffffff;
+  color: #080f35;
+  font: inherit;
+}
+
+.ocean-review-time {
+  margin: 1rem 5%;
+  line-height: 1.4;
+}
+
+.ocean-review-time span {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.ocean-review-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: auto 5% 0;
+}
+
+/* Pages 3 and 4: the smaller centred box */
+.ocean-decision {
+  width: min(100%, 34rem);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  background: #ffffff;
+  color: #080f35;
+}
+
+.ocean-decision h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.ocean-reject > p {
+  margin: 0.4rem 0 1.25rem;
+}
+
+.ocean-reject fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.ocean-reject legend {
+  margin-bottom: 0.5rem;
+}
+
+.ocean-reason {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.ocean-text-field {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.ocean-text-field textarea {
+  resize: vertical;
+}
+
+.ocean-decision-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.ocean-approve {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.ocean-approve p {
+  margin: 0;
+}
+
+.ocean-approve svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.ocean-approve circle {
+  fill: #080f35;
+}
+
+.ocean-approve path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.ocean-approve-note {
+  max-width: 22rem;
+  margin: 1.5rem 0 !important;
+  font-size: 0.85rem;
+}
+
+/* Mobile */
+@media (max-width: 43rem) {
+  .ocean-review-fields {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  .ocean-review-time,
+  .ocean-review-buttons {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ocean-review {
+    padding: 1.25rem;
+  }
+
+  .ocean-review h2 {
+    padding: 0 1.75rem;
+  }
+}
