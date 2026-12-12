@@ -105,3 +105,11 @@ article.ocean-enterprise-row > dl:nth-child(3) {
 .ocean-enterprise-row > p {
   padding-left: 2rem;
 }
+.ocean-enterprise-message {
+  margin: 2rem 0;
+  color: #ffffff;
+}
+
+.ocean-enterprise-row dd {
+  overflow-wrap: anywhere;
+}

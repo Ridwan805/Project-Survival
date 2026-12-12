@@ -267,3 +267,30 @@
     padding: 0 1.75rem;
   }
 }
+/* Loading, error and form messages */
+.ocean-panel-message {
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.ocean-panel-message p {
+  margin: 0;
+}
+
+.ocean-form-error {
+  margin: 1rem 0 0;
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.ocean-approve .ocean-form-error {
+  margin: 0;
+}
+
+.ocean-decision button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,45 +1,63 @@
+import { useEffect, useState } from "react";
 import "./AdminDashboard.css";
 import "./EnterprisePage.css";
 import AdminSidebar from "./AdminSidebar";
+import { formatDate, getJson, idOf } from "./adminApi";
 
-// Sample data copied from the Figma design (not connected to the backend yet).
-const COMPANIES = [
-  {
-    code: "S_190",
-    name: "South Renegade",
-    ships: 6,
-    registered: "January 7, 2026",
-    owner: "Mike Oxenbridge",
-    lead: "Marco Haller",
-    successful: 57,
-    unsuccessful: 3,
-    license: "IMO 8093209",
-  },
-  {
-    code: "S_132",
-    name: "Hellraiser",
-    ships: 2,
-    registered: "January 14, 2026",
-    owner: "Kevin Crown",
-    lead: "Troy Gildan",
-    successful: 12,
-    unsuccessful: 0,
-    license: "IMO 8093111",
-  },
-  {
-    code: "S_265",
-    name: "East Crown",
-    ships: 1,
-    registered: "December 1, 2026",
-    owner: "Von Dromer",
-    lead: "Natalie Shafer",
-    successful: 0,
-    unsuccessful: 0,
-    license: "IMO 8093792",
-  },
-];
+const NONE = "—"; // shown when the database has no value yet
 
 function EnterprisePage() {
+  const [companies, setCompanies] = useState([]);
+  const [loadState, setLoadState] = useState("loading"); // loading, ready, error
+
+  useEffect(() => {
+    let active = true;
+
+    async function load() {
+      try {
+        const [companyList, vessels, managers, shipHeads] = await Promise.all([
+          getJson("/companies"),
+          getJson("/vessels"),
+          getJson("/company-managers"),
+          getJson("/ship-heads"),
+        ]);
+
+        const rows = companyList
+          .filter((company) => company.status === "APPROVED")
+          .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+          .map((company) => ({
+            id: company._id,
+            name: company.name,
+            registered: formatDate(company.createdAt),
+            ships: vessels.filter(
+              (vessel) => idOf(vessel.companyId) === company._id,
+            ).length,
+            owner:
+              managers.find((m) => idOf(m.companyId) === company._id)?.email ||
+              NONE,
+            lead:
+              shipHeads.find(
+                (head) =>
+                  idOf(head.company_id) === company._id &&
+                  head.role === "VOYAGE_OPS_MANAGER",
+              )?.email || NONE,
+          }));
+
+        if (active) {
+          setCompanies(rows);
+          setLoadState("ready");
+        }
+      } catch {
+        if (active) setLoadState("error");
+      }
+    }
+
+    load();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="ocean-admin">
       <AdminSidebar showLogout />
@@ -64,11 +82,27 @@ function EnterprisePage() {
               <span>License</span>
             </div>
 
-            {COMPANIES.map((company) => (
-              <article className="ocean-enterprise-row" key={company.code}>
+            {loadState === "loading" && (
+              <p className="ocean-enterprise-message">Loading companies...</p>
+            )}
+
+            {loadState === "error" && (
+              <p className="ocean-enterprise-message">
+                Could not load the companies. Check that the backend is running.
+              </p>
+            )}
+
+            {loadState === "ready" && companies.length === 0 && (
+              <p className="ocean-enterprise-message">
+                No approved companies yet.
+              </p>
+            )}
+
+            {companies.map((company) => (
+              <article className="ocean-enterprise-row" key={company.id}>
                 <div>
                   <p>{company.name}</p>
-                  <h2>{company.code}</h2>
+                  <h2>{NONE}</h2>
                   <p>Total Ships: {company.ships}</p>
                 </div>
 
@@ -83,12 +117,12 @@ function EnterprisePage() {
 
                 <dl>
                   <dt>Successful Trips</dt>
-                  <dd>{company.successful}</dd>
+                  <dd>{NONE}</dd>
                   <dt>Unsuccessful Trips</dt>
-                  <dd>{company.unsuccessful}</dd>
+                  <dd>{NONE}</dd>
                 </dl>
 
-                <p>{company.license}</p>
+                <p>{NONE}</p>
               </article>
             ))}
           </div>

@@ -18,7 +18,7 @@ function Global_App() {
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/activity" element={<ActivityPage />} />
         <Route path="/admin/services" element={<ServicesPage />} />
-        <Route path="/admin/approvals/:step?" element={<ApprovalsPage />} />
+        <Route path="/admin/approvals/:companyId?/:step?" element={<ApprovalsPage />} />
         <Route path="/admin/enterprise" element={<EnterprisePage />} />
       </Routes>
     </BrowserRouter>
