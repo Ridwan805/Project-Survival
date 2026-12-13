@@ -1,0 +1,58 @@
+/* =====================================
+   REQUESTS DROP-DOWN IN THE ADMIN SIDEBAR
+   ===================================== */
+
+.ocean-admin-requests {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+/* Same width as the main buttons, with the options lined up on the right */
+.ocean-admin-submenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  width: 85%;
+}
+
+.ocean-admin-nav .ocean-admin-submenu button {
+  width: 80%;
+  min-height: 2.3rem;
+  font-size: 0.95rem;
+}
+
+/* Tablet */
+@media (max-width: 64rem) {
+  .ocean-admin-submenu {
+    width: 95%;
+  }
+}
+
+/* Mobile: the main buttons sit in a row */
+@media (max-width: 43rem) {
+  .ocean-admin-nav {
+    align-items: flex-start;
+  }
+
+  .ocean-admin-requests {
+    flex: 1;
+  }
+
+  .ocean-admin-nav .ocean-admin-requests > button {
+    flex: none;
+    width: 100%;
+  }
+
+  .ocean-admin-submenu {
+    width: 100%;
+  }
+
+  .ocean-admin-nav .ocean-admin-submenu button {
+    flex: none;
+    width: 100%;
+  }
+}

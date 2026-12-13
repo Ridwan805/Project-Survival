@@ -1,0 +1,220 @@
+/* =====================================
+   ACTIVITY LOG PAGE
+   The page frame, sidebar, heading and stat cards
+   come from AdminDashboard.css
+   ===================================== */
+
+/* Log Out sits at the bottom of the sidebar */
+.ocean-admin-logout {
+  margin-top: auto;
+  padding: 0.6rem 1.4rem;
+  background: #ffffff;
+  border: 0.0625rem solid #080f35;
+  color: #080f35;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ocean-admin-logout:hover {
+  background: #eef2f8;
+}
+
+/* Top row */
+.ocean-activity-top {
+  display: grid;
+  grid-template-columns: 1fr 1.75fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ocean-activity-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ocean-activity-actions label {
+  font-size: 1.15rem;
+}
+
+.ocean-activity-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  background: #ffffff;
+  color: #080f35;
+}
+
+.ocean-activity-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #080f35;
+  font: inherit;
+}
+
+.ocean-activity-search:focus-within {
+  outline: 0.125rem solid #8fc7e7;
+}
+
+.ocean-activity-search svg,
+.ocean-activity-filters svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ocean-activity-actions button {
+  min-height: 2.75rem;
+  background: #ffffff;
+  border: none;
+  color: #080f35;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+/* Table panel */
+.ocean-activity-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #080f35;
+}
+
+.ocean-activity-panel-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5rem;
+  padding: 1rem;
+}
+
+.ocean-activity-panel-header h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 400;
+}
+
+.ocean-activity-filters {
+  position: absolute;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  background: #ffffff;
+  border: 0.0625rem solid #a6adbe;
+  color: #080f35;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ocean-activity-table-wrap {
+  flex: 1;
+  overflow-x: auto;
+}
+
+.ocean-activity-table {
+  width: 100%;
+  height: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.ocean-activity-table th,
+.ocean-activity-table td {
+  padding: 0.6rem;
+  border: 0.0625rem solid #c4c9d3;
+  font-weight: 400;
+}
+
+.ocean-activity-table tr > :first-child {
+  border-left: none;
+}
+
+.ocean-activity-table tr > :last-child {
+  border-right: none;
+}
+
+.ocean-activity-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ocean-activity-table th {
+  height: 2.75rem;
+}
+
+.ocean-activity-table td {
+  height: 4rem;
+}
+
+/* Column widths, in the same proportions as the design */
+.ocean-activity-table th:nth-child(1) {
+  width: 38%;
+}
+
+.ocean-activity-table th:nth-child(2) {
+  width: 16%;
+}
+
+.ocean-activity-table th:nth-child(3) {
+  width: 23%;
+}
+
+.ocean-activity-table th:nth-child(4) {
+  width: 10%;
+}
+
+.ocean-activity-table th:nth-child(5) {
+  width: 13%;
+}
+
+/* Tablet */
+@media (max-width: 64rem) {
+  .ocean-activity-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .ocean-activity-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 43rem) {
+  .ocean-activity-top {
+    grid-template-columns: 1fr;
+  }
+
+  .ocean-admin-logout {
+    margin-top: 1rem;
+  }
+
+  .ocean-activity-panel {
+    flex: none;
+  }
+
+  .ocean-activity-panel-header {
+    justify-content: space-between;
+  }
+
+  .ocean-activity-filters {
+    position: static;
+  }
+}

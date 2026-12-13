@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./AdminDashboard.css";
 import FleetMap from "./FleetMap";
 import ShipDetails from "./ShipDetails";
+import AdminSidebar from "./AdminSidebar";
 
 function AdminDashboard() {
   const [vessels, setVessels] = useState([]);
@@ -172,19 +173,7 @@ function AdminDashboard() {
   return (
     <div className="ocean-admin">
       {/* LEFT SIDEBAR */}
-      <aside className="ocean-admin-sidebar">
-        <img
-          src="/Homepage/logo_bb.png"
-          alt="OceanBridge"
-          className="ocean-admin-logo"
-        />
-
-        <nav className="ocean-admin-nav">
-          <button type="button">Requests</button>
-          <button type="button">Activity</button>
-          <button type="button">Enterprise</button>
-        </nav>
-      </aside>
+      <AdminSidebar />
 
       {/* MAIN DASHBOARD */}
       <main className="ocean-admin-main">
